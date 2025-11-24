@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAPORAN PRAKTIKUM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div class="identity">
+                <h1>LAPORAN PRAKTIKUM</h1>
+                <h2>Ahmad Ilham A | 202431018</h2>
+            </div>
+            <div class="controls">
+                <label class="toggle" aria-label="Ganti Mode Tampilan">
+                    <input id="modeToggle" type="checkbox" />
+                    <span class="switch"><span class="knob"></span></span>
+                    <span class="label">Mode: <span class="mode" id="modeLabel">Rapi</span></span>
+                </label>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="content" style="margin:0 0 8px;">
+                    Halaman ini menampilkan struktur laporan sederhana beserta interaktivitas JavaScript,
+                    desain CSS, dan dukungan RWD. Klik setiap subjudul untuk menyembunyikan/menampilkan
+                    jawabannya.
+                </p>
+                <p class="footer-note">Tip: Klik subjudul dengan label "Klik untuk sembunyi/tampil".</p>
+            </div>
+            <img src="gambar.png" alt="Ilustrasi Praktikum" />
+        </section>
+
+        <main class="sections">
+            <article class="card">
+                <h3><span>Bagian 1 — Tujuan Praktikum</span><span class="hint">Klik untuk sembunyi/tampil</span></h3>
+                <div class="content">
+                    <p>Menjelaskan tujuan utama praktikum, kompetensi yang diharapkan, serta capaian pembelajaran.</p>
+                </div>
+            </article>
+            <article class="card">
+                <h3><span>Bagian 2 — Alat dan Bahan</span><span class="hint">Klik untuk sembunyi/tampil</span></h3>
+                <div class="content">
+                    <ul>
+                        <li>Perangkat komputer/laptop</li>
+                        <li>Peramban web modern</li>
+                        <li>Editor kode</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="card">
+                <h3><span>Bagian 3 — Langkah Kerja</span><span class="hint">Klik untuk sembunyi/tampil</span></h3>
+                <div class="content">
+                    <ol>
+                        <li>Menyusun struktur HTML dengan heading yang diminta.</li>
+                        <li>Menambahkan interaktivitas menggunakan JavaScript.</li>
+                        <li>Mengatur tampilan rapi menggunakan CSS Grid/Flex dan transisi.</li>
+                        <li>Menerapkan media query untuk berbagai ukuran layar.</li>
+                    </ol>
+                </div>
+            </article>
+            <article class="card">
+                <h3><span>Bagian 4 — Kesimpulan</span><span class="hint">Klik untuk sembunyi/tampil</span></h3>
+                <div class="content">
+                    <p>Implementasi berhasil menampilkan halaman interaktif, dua mode tampilan, serta responsif.</p>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+

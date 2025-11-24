@@ -1,0 +1,392 @@
+/*
+  Variabel CSS global untuk warna, radius, dan durasi transisi.
+  Mengubah nilai di sini akan memengaruhi seluruh tema.
+*/
+:root {
+    --bg: #f7f7fb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --radius: 14px;
+    --spacing: 18px;
+    --transition: 220ms ease;
+}
+
+/* Reset kecil dan pengaturan font */
+html, body { height: 100%; }
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--text);
+    /*
+      Latar kombinasi gradient halus + warna dasar.
+      Ingin versi lebih sederhana? Ganti 3 baris di bawah ini menjadi: background: var(--bg);
+    */
+    background: radial-gradient(1200px 800px at 20% -10%, #eef2ff 0%, transparent 60%),
+                radial-gradient(1200px 800px at 120% 10%, #ecfeff 0%, transparent 60%),
+                var(--bg);
+    transition: background var(--transition), color var(--transition);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Kontainer utama halaman */
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 26px;
+}
+
+/* Bar bagian atas: judul + switch mode */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Judul utama */
+h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+/* Subjudul identitas */
+h2 {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* Wadah teks judul dan nama */
+.identity {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Wadah tombol/switch mode */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Komponen switch mode (Rapi/Berantakan) */
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 10px 6px 6px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+.toggle:hover { transform: translateY(-1px); }
+
+/* Checkbox asli disembunyikan, digantikan switch visual */
+.toggle input { display: none; }
+.switch {
+    width: 42px; height: 24px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    position: relative;
+    transition: background var(--transition);
+}
+.knob {
+    position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    transition: left var(--transition);
+}
+input:checked + .switch .knob { left: 20px; }
+input:checked + .switch { background: var(--primary); }
+.label { font-size: 14px; font-weight: 600; }
+.label .mode { color: var(--primary); }
+
+/* Bagian hero: teks penjelasan + gambar (dua kolom di layar lebar) */
+.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+}
+.hero img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* Grid kartu-kartu subbagian */
+.sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 22px;
+}
+
+/* Kartu konten tiap subbagian */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(2, 6, 23, 0.06); }
+
+/* Subjudul tiap kartu; bisa diklik untuk sembunyikan/tampilkan isi */
+h3 {
+    margin: 0 0 12px;
+    font-family: "Merriweather", Georgia, serif;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+}
+h3 .hint {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 2px 8px;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+}
+
+/* Isi konten tiap subbagian */
+.content { line-height: 1.7; color: #374151; }
+.content.hidden { display: none; }
+
+.footer-note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+/*
+  Mode Berantakan Ahmad Ilham: Tetap menggunakan CSS variables tapi dengan warna mencolok/tidak serasi, 
+  tata letak acak, ukuran teks tidak proporsional.
+*/
+body.berantakan {
+    --bg: #fff3cd;
+    --text: #d32f2f;
+    --muted: #ff5722;
+    --primary: #ff006e;
+    --surface: #fff9c4;
+    --border: #ffd166;
+    --radius: 0px;
+    background: repeating-conic-gradient(from 45deg at 50% 50%, #ffe066 0deg 15deg, #ffd6a5 15deg 30deg, #ff6b6b 30deg 45deg, #ff00ff 45deg 60deg) fixed,
+                radial-gradient(circle at 20% 50%, rgba(255,0,110,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,214,0,0.3) 0%, transparent 50%),
+                var(--bg) !important;
+}
+body.berantakan .page { 
+    gap: 8px; 
+    padding: 45px 15px 10px 75px;
+    transform: rotate(-1.8deg);
+    position: relative;
+    left: 28px;
+    border-radius: 0;
+}
+body.berantakan header {
+    transform: rotate(2.5deg);
+    margin-left: -18px;
+    border-bottom-width: 4px;
+    border-bottom-style: wavy;
+}
+body.berantakan .hero { 
+    transform: rotate(3.5deg); 
+    grid-template-columns: 1fr; 
+    padding: 8px 55px 38px 8px;
+    margin-left: -28px;
+    background: var(--surface);
+    border: 4px dashed var(--primary);
+    border-radius: 0;
+}
+body.berantakan .hero .content {
+    font-size: 24px;
+    color: var(--primary);
+    font-weight: 800;
+    line-height: 1.1;
+}
+body.berantakan .hero .footer-note {
+    font-size: 9px;
+    color: #1976d2;
+    font-weight: bold;
+}
+body.berantakan .hero img {
+    transform: rotate(-7deg) scale(1.25);
+    border: 5px solid #4caf50;
+    border-radius: 0;
+}
+body.berantakan .card { 
+    transform: rotate(5.5deg); 
+    box-shadow: 8px 8px 0 #0ea5e9, -3px -3px 0 #ff5722;
+    padding: 6px 75px 4px 6px;
+    margin-left: 38px;
+    background: var(--surface);
+    border: 5px solid var(--primary);
+    border-radius: 0;
+}
+body.berantakan .card:nth-child(1) {
+    transform: rotate(-7.5deg);
+    margin-left: -18px;
+    background: #e1f5fe;
+    border-color: #ff5722;
+}
+body.berantakan .card:nth-child(2) {
+    transform: rotate(11deg);
+    margin-left: 55px;
+    background: #fff9c4;
+    border-color: #4caf50;
+}
+body.berantakan .card:nth-child(3) {
+    transform: rotate(-4.5deg);
+    margin-left: -35px;
+    background: #fce4ec;
+    border-color: #ff006e;
+}
+body.berantakan .card:nth-child(4) {
+    transform: rotate(13.5deg);
+    margin-left: 75px;
+    background: #e8f5e9;
+    border-color: #ffd166;
+}
+body.berantakan .sections { 
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transform: rotate(-0.8deg);
+}
+body.berantakan h1 { 
+    letter-spacing: 6px; 
+    text-transform: uppercase; 
+    font-size: 52px;
+    transform: rotate(-4.5deg);
+    color: var(--primary);
+    text-shadow: 4px 4px 0px #00ffff, -2px -2px 0px #ffff00;
+    font-weight: 900;
+}
+body.berantakan h2 {
+    font-size: 9px;
+    transform: rotate(9deg);
+    margin-left: 48px;
+    color: #1976d2;
+    font-weight: 700;
+}
+body.berantakan h3 { 
+    font-size: 34px; 
+    transform: rotate(-2.8deg);
+    margin-left: 18px;
+    background: #1a237e;
+    color: #ffff00;
+    padding: 3px 6px 18px 3px;
+    border-radius: 0;
+}
+body.berantakan .card:nth-child(2) h3 {
+    font-size: 13px;
+    transform: rotate(7.5deg);
+    background: #ff5722;
+    color: #fff9c4;
+}
+body.berantakan .card:nth-child(3) h3 {
+    font-size: 44px;
+    transform: rotate(-9.5deg);
+    background: #4caf50;
+    color: #1a237e;
+}
+body.berantakan .content {
+    font-size: 17px;
+    color: #000000;
+    line-height: 0.85;
+    transform: rotate(1.8deg);
+}
+body.berantakan .card:nth-child(2) .content {
+    font-size: 9px;
+}
+body.berantakan .card:nth-child(4) .content {
+    font-size: 27px;
+}
+body.berantakan .toggle { 
+    border-color: #4caf50; 
+    background: #fff9c4; 
+    border-width: 4px;
+    padding: 14px 6px;
+    transform: rotate(4.5deg);
+    border-radius: 0;
+}
+body.berantakan .label .mode { 
+    color: var(--primary); 
+    font-size: 24px;
+    transform: rotate(-4.5deg);
+    font-weight: 800;
+}
+
+/* Breakpoint menengah: ≤1023px, jadikan satu kolom */
+@media (max-width: 1023px) {
+    .hero { grid-template-columns: 1fr; }
+    .sections { grid-template-columns: 1fr; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 15px; }
+}
+
+/* Breakpoint kecil: ≤599px, perbesar target sentuh & tipografi */
+@media (max-width: 599px) {
+    .page { padding: 22px 14px 48px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 14px; }
+    h3 { font-size: 20px; }
+    .toggle { padding: 10px 12px 10px 10px; }
+    .switch { width: 52px; height: 30px; }
+    .knob { width: 26px; height: 26px; top: 2px; left: 2px; }
+    input:checked + .switch .knob { left: 24px; }
+    .label { font-size: 16px; }
+    .card { padding: 16px; }
+    .hero { padding: 16px; }
+}
+
+/* Layar lebar: ≥1204px, dua kolom */
+@media (min-width: 1204px) {
+    .hero { grid-template-columns: 1.2fr 0.8fr; }
+    .sections { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+body:not(.berantakan) .page .sections .card {
+    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    color: #0f172a; /* teks sedikit gelap untuk kontras */
+    box-shadow: none;
+    border-color: transparent;
+}
+body:not(.berantakan) .page .sections .card:nth-of-type(1) {
+    background: #FFEDD5; /* peach */
+}
+body:not(.berantakan) .page .sections .card:nth-of-type(2) {
+    background: #E0F2FE; /* light blue */
+}
+body:not(.berantakan) .page .sections .card:nth-of-type(3) {
+    background: yellow; /* light green */
+}
+body:not(.berantakan) .page .sections .card:nth-of-type(4) {
+    background: orange; /* lavender */
+}
+body:not(.berantakan) .page .sections .card h3 {
+    color: inherit;
+}
+body:not(.berantakan) .page .sections .card h3 .hint {
+    background: rgba(255,255,255,0.6);
+    border: none;
+    color: #374151;
+}
+
